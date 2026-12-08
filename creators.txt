@@ -1,0 +1,6 @@
+# One public TikTok username per line, without @.
+# The scanner checks these candidates for active LIVE sessions.
+# It does NOT discover every LIVE on all of TikTok.
+# Example:
+# creator_username_1
+# creator_username_2

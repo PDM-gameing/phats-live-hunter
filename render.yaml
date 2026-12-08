@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: phats-live-hunter
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: SCAN_INTERVAL_MS
+        value: 300000
+      - key: ROOM_SAMPLE_MS
+        value: 15000
+      - key: MAX_CREATORS
+        value: 12
+      - key: CORS_ORIGIN
+        value: '*'

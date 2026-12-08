@@ -1,0 +1,39 @@
+PHATS LIVE HUNTER — FREE OPEN-SOURCE MVP
+
+WHAT THIS PACKAGE DOES
+- Runs a small Node.js service that checks public TikTok creator usernames listed in creators.txt.
+- Uses the open-source tiktok-live-connector package without TikTok username/password/cookies.
+- Detects public LIVE sessions for those candidate creators.
+- Listens for the ENVELOPE event while connected and records chest details when TikTok sends that event.
+- Exposes GET /api/lives, GET /api/status and GET /health.
+- The browser opens the public TikTok LIVE URL. The viewer claims any chest manually in TikTok.
+
+IMPORTANT LIMITATION
+This is NOT a global TikTok LIVE search engine. The open-source connector connects to a known creator username; it does not provide a public, unlimited directory of every LIVE room. Add candidate public usernames to creators.txt (one per line), or set CREATORS as comma-separated usernames. The service checks whether those creators are live and can detect chest events observed during the connection. TikTok may omit/restrict envelope events for some rooms or anonymous connections, so absence of an event does not prove there is no chest. No chest-claiming automation is included.
+
+DEPLOY BACKEND (iPhone-friendly)
+1. Create a separate GitHub repository named phats-live-hunter.
+2. Upload all files in this folder to the repository root.
+3. Edit creators.txt and add public TikTok usernames, one per line, without @. Do not add passwords or cookies.
+4. Open https://render.com and sign in with GitHub.
+5. New + -> Blueprint; select the phats-live-hunter repository. Render reads render.yaml. If free instance is offered, create it.
+6. Wait for deploy. Copy the service URL, e.g. https://phats-live-hunter.onrender.com.
+7. Test https://YOUR-SERVICE.onrender.com/health and /api/status.
+
+FREE HOSTING NOTE
+Free web services may sleep when idle, restart, or have limited compute. The scanner is not guaranteed to run continuously. First request after sleep may be slow. TikTok's unofficial protocol/signing can change and may temporarily fail.
+
+CONNECT TO PHATS MEMBERSHIP
+1. In the current index.html, find the existing <section id="livehunter" ...> block.
+2. Replace only the contents INSIDE that section with the UI in livehunter-section.html (keep the outer section tag if present).
+3. Find the existing module script near the bottom of index.html. Add the JavaScript from livehunter-client.js inside that existing module script. Do NOT add a second Supabase createClient block and do NOT replace your Supabase URL/key.
+4. In livehunter-client.js, replace SCANNER_API_BASE with your Render service URL.
+5. Commit index.html to GitHub. Wait for Cloudflare deployment to show Ready, then open the site in a private Safari tab.
+
+CORS
+For a stricter setup, set CORS_ORIGIN in Render to the exact PHATS MEMBERSHIP domain, e.g. https://phats-membership.example.workers.dev. During initial testing '*' is used for public read-only API responses.
+
+SECURITY
+- The scanner API is read-only and does not expose TikTok credentials.
+- Never put Supabase service_role keys or TikTok session cookies in frontend code or GitHub.
+- The third-party connector is unofficial and reverse-engineered; review its AGPL-3.0 license before redistributing/operating a modified service commercially.
